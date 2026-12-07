@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тренажёр ЕГЭ Химия №29 (ОВР)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #222634;
+      --border: #2e3446;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --ox-bg: rgba(239, 68, 68, 0.16);
+      --ox-border: #ef4444;
+      --ox-text: #fca5a5;
+      --red-bg: rgba(6, 182, 212, 0.16);
+      --red-border: #06b6d4;
+      --red-text: #67e8f9;
+      --both-bg: rgba(168, 85, 247, 0.18);
+      --both-border: #a855f7;
+      --both-text: #d8b4fe;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: #22c55e;
+      --ok-text: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-border: #f59e0b;
+      --warn-text: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-29 {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .header-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .tags-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tags-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tag-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tag-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Progress bar */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .steps-dots {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .step-bar {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: var(--surface-2);
+      transition: 0.2s;
+    }
+
+    .step-bar.active {
+      background: var(--accent);
+    }
+
+    .step-bar.done {
+      background: #22c55e;
+    }
+
+    .task-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #818cf8;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .status-pill.learned {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .status-pill.hard {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .condition-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .legend-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-ox {
+      background: var(--ox-bg);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--ox-text);
+    }
+
+    .legend-red {
+      background: var(--red-bg);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--red-text);
+    }
+
+    .disp-toggle {
+      width: 100%;
+      margin-bottom: 12px;
+      justify-content: flex-start;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
+    .disp-toggle.active {
+      background: var(--both-bg);
+      border-color: var(--both-border);
+      color: var(--both-text);
+    }
+
+    /* Substances grid */
+    .substances-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .substances-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sub-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .sub-btn:hover {
+      border-color: #475569;
+    }
+
+    .sub-btn.ox {
+      background: var(--ox-bg);
+      border-color: var(--ox-border);
+    }
+
+    .sub-btn.red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .sub-btn.both {
+      background: var(--both-bg);
+      border-color: var(--both-border);
+    }
+
+    .sub-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sub-formula {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sub-name {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .role-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .role-ox {
+      background: var(--ox-border);
+      color: #fff;
+    }
+
+    .role-red {
+      background: #0891b2;
+      color: #fff;
+    }
+
+    .role-both {
+      background: var(--both-border);
+      color: #fff;
+    }
+
+    .selected-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .sum-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sum-val-ox {
+      color: var(--ox-text);
+      font-weight: 700;
+    }
+
+    .sum-val-red {
+      color: var(--red-text);
+      font-weight: 700;
+    }
+
+    .feedback-msg {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .feedback-msg.error {
+      display: block;
+      background: var(--ox-bg);
+      border: 1px solid var(--ox-border);
+      color: var(--ox-text);
+    }
+
+    .feedback-msg.success {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    /* Step 2 options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.16);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--ox-border);
+      background: var(--ox-bg);
+      color: var(--ox-text);
+    }
+
+    /* Step 3 solution */
+    .sol-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .sol-head {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .equation-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #86efac;
+      overflow-x: auto;
+    }
+
+    .balance-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      padding: 3px 0;
+    }
+
+    .explanation-text {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cheat-section {
+      margin-bottom: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .cheat-section h4 {
+      color: #818cf8;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .cheat-row {
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--surface-2);
+    }
+
+    .cheat-row:last-child {
+      border-bottom: none;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="badge-29">29</div>
+          <div class="brand-title">ЕГЭ Химия · ОВР</div>
+        </div>
+        <div class="stats-row">
+          <div class="pill"><span class="dot-green"></span> Выучено: <span id="learnedCount">0</span>/<span id="totalCount">40</span></div>
+          <div class="pill">🔥 <span id="streakCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="openCheatBtn">📖 Шпаргалка</button>
+        <button class="btn btn-primary" id="openAddBtn">＋ Добавить</button>
+      </div>
+
+      <input type="text" class="search-box" id="searchInput" placeholder="Поиск (напр. KMnO4, бурый, PH3)..." />
+
+      <div class="tags-scroll" id="tagsBar">
+        <button class="tag-chip active" data-tag="all">Все (40)</button>
+        <button class="tag-chip" data-tag="hard">Повторить</button>
+        <button class="tag-chip" data-tag="марганец">Марганец</button>
+        <button class="tag-chip" data-tag="хром">Хром</button>
+        <button class="tag-chip" data-tag="кислоты">H₂SO₄ / HNO₃</button>
+        <button class="tag-chip" data-tag="галогены">Галогены</button>
+        <button class="tag-chip" data-tag="перекись">H₂O₂</button>
+        <button class="tag-chip" data-tag="диспропорц">Диспропорц.</button>
+      </div>
+    </header>
+
+    <div class="progress-row">
+      <div class="steps-dots">
+        <div class="step-bar active" id="bar1"></div>
+        <div class="step-bar" id="bar2"></div>
+        <div class="step-bar" id="bar3"></div>
+      </div>
+      <div class="task-badge" id="taskNumberBadge">Задание #1</div>
+    </div>
+
+    <main class="card">
+      <div class="card-top">
+        <span class="card-label">Условие задания</span>
+        <span class="status-pill" id="cardStatusPill">Новое</span>
+      </div>
+
+      <div class="condition-box" id="conditionText">Загрузка задания...</div>
+
+      <!-- STEP 1 -->
+      <section id="step1Section">
+        <div class="step-title">Шаг 1. Выберите окислитель и восстановитель:</div>
+        <div class="legend-row">
+          <div class="legend-box legend-ox">● Окислитель (прин. e⁻)</div>
+          <div class="legend-box legend-red">● Восстановитель (отд. e⁻)</div>
+        </div>
+
+        <button class="btn disp-toggle" id="dispToggleBtn">🔄 Одно вещество (диспропорционирование)</button>
+
+        <div class="substances-grid" id="substancesGrid"></div>
+
+        <div class="selected-summary">
+          <div>
+            <div class="sum-label">Ваш окислитель:</div>
+            <div class="sum-val-ox" id="selOxText">— не выбран —</div>
+          </div>
+          <div>
+            <div class="sum-label">Ваш восстановитель:</div>
+            <div class="sum-val-red" id="selRedText">— не выбран —</div>
+          </div>
+        </div>
+
+        <div class="feedback-msg" id="step1Feedback"></div>
+
+        <div class="footer-actions">
+          <button class="btn" id="skipBtn">Пропустить</button>
+          <button class="btn btn-primary" id="checkPairBtn">Проверить пару</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step2Section" class="hidden">
+        <div class="step-title">Шаг 2. Выберите правильные продукты реакции:</div>
+        <div class="options-list" id="productsOptions"></div>
+        <div class="feedback-msg" id="step2Feedback"></div>
+        <div class="footer-actions">
+          <button class="btn" id="backToStep1Btn">← Назад</button>
+          <button class="btn btn-primary" id="checkProductsBtn">Показать решение</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step3Section" class="hidden">
+        <div class="step-title">Шаг 3. Полное решение для бланка ЕГЭ:</div>
+
+        <div class="sol-block">
+          <div class="sol-head">Уравнение реакции</div>
+          <div class="equation-text" id="solEquation"></div>
+        </div>
+
+        <div class="sol-block">
+          <div class="sol-head">Электронный баланс и роли</div>
+          <div id="solBalance"></div>
+        </div>
+
+        <div class="sol-block">
+          <div class="sol-head">Логика и подсказка</div>
+          <div class="explanation-text" id="solExplanation"></div>
+        </div>
+
+        <div class="footer-actions">
+          <button class="btn btn-warn" id="markHardBtn">🤔 Путаюсь</button>
+          <button class="btn btn-ok" id="markLearnedBtn">✅ Помню (Дальше)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CHEAT SHEET MODAL -->
+  <div class="modal-backdrop" id="cheatModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">📖 Шпаргалка по переходам в ОВР</div>
+        <button class="close-btn" id="closeCheatBtn">✕</button>
+      </div>
+
+      <div class="cheat-section">
+        <h4>1. Перманганат калия (KMnO₄)</h4>
+        <div class="cheat-row"><b>Кислая среда (H₂SO₄):</b> Mn⁺⁷ → Mn²⁺ (MnSO₄, обесцвечивание раствора)</div>
+        <div class="cheat-row"><b>Нейтральная среда (H₂O):</b> Mn⁺⁷ → MnO₂↓ (бурый осадок + KOH)</div>
+        <div class="cheat-row"><b>Щелочная среда (KOH):</b> Mn⁺⁷ → MnO₄²⁻ (K₂MnO₄, зелёный раствор)</div>
+      </div>
+
+      <div class="cheat-section">
+        <h4>2. Хроматы и соединения Cr(+3)</h4>
+        <div class="cheat-row"><b>K₂Cr₂O₇ / K₂CrO₄ в кислой среде:</b> Cr⁺⁶ → Cr³⁺ (Cr₂(SO₄)₃, зелёный раствор)</div>
+        <div class="cheat-row"><b>Cr³⁺ + окислитель в щёлочи:</b> Cr³⁺ → CrO₄²⁻ (K₂CrO₄ / Na₂CrO₄, жёлтый раствор)</div>
+        <div class="cheat-row"><b>Кислая ↔ Щелочная среда (без ОВР):</b> Cr₂O₇²⁻ (оранж.) + OH⁻ → CrO₄²⁻ (жёлт.)</div>
+      </div>
+
+      <div class="cheat-section">
+        <h4>3. Пероксид водорода (H₂O₂)</h4>
+        <div class="cheat-row"><b>Как окислитель (с I⁻, SO₃²⁻, Cr³⁺, NO₂⁻):</b> O⁻¹ → O⁻² (H₂O или OH⁻)</div>
+        <div class="cheat-row"><b>Как восстановитель (с KMnO₄, K₂Cr₂O₇, Cl₂):</b> O⁻¹ → O₂↑ (выделение газа)</div>
+      </div>
+
+      <div class="cheat-section">
+        <h4>4. Кислоты-окислители</h4>
+        <div class="cheat-row"><b>H₂SO₄ (конц.)</b> с неметаллами и слабыми восстановителями → SO₂↑; с активными восстановителями (I⁻, H₂S, Zn) → S↓ или H₂S↑</div>
+        <div class="cheat-row"><b>HNO₃ (конц.)</b> → бурый газ NO₂↑; <b>HNO₃ (разб.)</b> → бесцветный газ NO↑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">＋ Добавить свою реакцию</div>
+        <button class="close-btn" id="closeAddBtn">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>6 веществ через запятую (напр. PH3, Fe(OH)2, NaF, H2SO4(конц.), Al2(SO4)3, NH3)</label>
+        <input class="form-input" id="addSubsInput" placeholder="Вещество 1, Вещество 2, Вещество 3, Вещество 4, Вещество 5, Вещество 6" />
+      </div>
+      <div class="form-group">
+        <label>Условие задачи</label>
+        <input class="form-input" id="addCondInput" placeholder="В ходе реакции образуется высший гидроксид..." />
+      </div>
+      <div class="form-group">
+        <label>Окислитель (точно как в списке выше)</label>
+        <input class="form-input" id="addOxInput" placeholder="H2SO4(конц.)" />
+      </div>
+      <div class="form-group">
+        <label>Восстановитель (точно как в списке выше)</label>
+        <input class="form-input" id="addRedInput" placeholder="PH3" />
+      </div>
+      <div class="form-group">
+        <label>Правильные продукты реакции</label>
+        <input class="form-input" id="addProdInput" placeholder="H3PO4 + 4SO2 + 4H2O" />
+      </div>
+      <div class="form-group">
+        <label>Полное уравнение с коэффициентами</label>
+        <input class="form-input" id="addEqInput" placeholder="PH3 + 4H2SO4(конц.) = H3PO4 + 4SO2 + 4H2O" />
+      </div>
+      <div class="form-group">
+        <label>Электронный баланс</label>
+        <input class="form-input" id="addBalInput" placeholder="P(-3) - 8e → P(+5) | 1; S(+6) + 2e → S(+4) | 4" />
+      </div>
+      <div class="form-group">
+        <label>Пояснение</label>
+        <input class="form-input" id="addExpInput" placeholder="Фосфин окисляется до ортофосфорной кислоты." />
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; margin-top:8px;" id="saveNewTaskBtn">Сохранить в базу</button>
+    </div>
+  </div>
+
+  <script>
+    // Safe storage wrapper (works even in strict mobile WebViews)
+    const memStorage = {};
+    function safeGet(key, fallback) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return memStorage[key] !== undefined ? memStorage[key] : fallback;
+      }
+    }
+    function safeSet(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        memStorage[key] = value;
+      }
+    }
+
+    function formatChem(str) {
+      if (!str) return "";
+      return str
+        .replace(/([A-Za-z\)\]])(\d+)/g, "$1<sub>$2</sub>")
+        .replace(/\(([+-]\d+|[+-])\)/g, "<sup>$1</sup>")
+        .replace(/\^([+-]?\d*[+-]?)/g, "<sup>$1</sup>");
+    }
+
+    const DEFAULT_TASKS = [
+      {
+        id: 1,
+        substances: [
+          { f: "PH3", n: "фосфин" },
+          { f: "Fe(OH)2", n: "гидроксид железа(II)" },
+          { f: "NaF", n: "фторид натрия" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "Al2(SO4)3", n: "сульфат алюминия" },
+          { f: "NH3", n: "аммиак" }
+        ],
+        condition: "Выберите окислитель и восстановитель. В ходе реакции образуется высший гидроксид. В качестве среды можно использовать воду.",
+        ox: "H2SO4(конц.)",
+        red: "PH3",
+        correctProducts: "H3PO4 + 4SO2 + 4H2O",
+        wrongProducts: [
+          "P2O5 + 4SO2 + 5H2O",
+          "Fe2(SO4)3 + SO2 + H2O"
+        ],
+        equation: "PH3 + 4H2SO4(конц.) = H3PO4 + 4SO2 + 4H2O",
+        balance: [
+          "P(-3) - 8e⁻ → P(+5)  | 1 (восстановитель)",
+          "S(+6) + 2e⁻ → S(+4)  | 4 (окислитель)"
+        ],
+        explanation: "Фосфин — сильный восстановитель. Концентрированная серная кислота окисляет фосфор до высшего гидроксида — ортофосфорной кислоты H₃PO₄, а сама восстанавливается до SO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 2,
+        substances: [
+          { f: "Cr(NO3)3", n: "нитрат хрома(III)" },
+          { f: "H2O2", n: "пероксид водорода" },
+          { f: "NaOH", n: "гидроксид натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "HNO3(разб.)", n: "разб. азотная кислота" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "Выберите вещества, между которыми протекает ОВР с изменением цвета раствора на жёлтый без выделения газа.",
+        ox: "H2O2",
+        red: "Cr(NO3)3",
+        correctProducts: "2Na2CrO4 + 6NaNO3 + 8H2O",
+        wrongProducts: [
+          "Na2Cr2O7 + 6NaNO3 + 4H2O",
+          "Cr(OH)3 + NaNO3 + O2"
+        ],
+        equation: "2Cr(NO3)3 + 3H2O2 + 10NaOH = 2Na2CrO4 + 6NaNO3 + 8H2O",
+        balance: [
+          "Cr(+3) - 3e⁻ → Cr(+6)  | 2 (восстановитель)",
+          "2O(-1) + 2e⁻ → 2O(-2)  | 3 (окислитель)"
+        ],
+        explanation: "В щелочной среде соединения Cr(+3) легко окисляются пероксидом водорода до жёлтого хромата натрия Na₂CrO₄.",
+        tags: ["хром", "перекись"]
+      },
+      {
+        id: 3,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "Na2SO3", n: "сульфит натрия" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "BaCl2", n: "хлорид бария" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "KOH", n: "гидроксид калия" }
+        ],
+        condition: "В ходе реакции наблюдается обесцвечивание малинового раствора, осадок и газ не образуются.",
+        ox: "KMnO4",
+        red: "Na2SO3",
+        correctProducts: "2MnSO4 + 5Na2SO4 + K2SO4 + 3H2O",
+        wrongProducts: [
+          "2MnO2 + 3Na2SO4 + 2KOH",
+          "2K2MnO4 + Na2SO4 + H2O"
+        ],
+        equation: "2KMnO4 + 5Na2SO3 + 3H2SO4 = 2MnSO4 + 5Na2SO4 + K2SO4 + 3H2O",
+        balance: [
+          "Mn(+7) + 5e⁻ → Mn(+2)  | 2 (окислитель)",
+          "S(+4) - 2e⁻ → S(+6)    | 5 (восстановитель)"
+        ],
+        explanation: "Чтобы раствор обесцветился без осадка и газа, нужна кислая среда (H₂SO₄): KMnO₄ переходит в бесцветный MnSO₄, а сульфит окисляется до сульфата.",
+        tags: ["марганец"]
+      },
+      {
+        id: 4,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "KNO2", n: "нитрит калия" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "Fe2O3", n: "оксид железа(III)" },
+          { f: "HCl", n: "соляная кислота" }
+        ],
+        condition: "В ходе реакции цвет раствора изменяется с малинового на зелёный.",
+        ox: "KMnO4",
+        red: "KNO2",
+        correctProducts: "2K2MnO4 + KNO3 + H2O",
+        wrongProducts: [
+          "2MnO2 + 3KNO3 + 2KOH",
+          "2MnCl2 + KNO3 + H2O"
+        ],
+        equation: "2KMnO4 + KNO2 + 2KOH = 2K2MnO4 + KNO3 + H2O",
+        balance: [
+          "Mn(+7) + 1e⁻ → Mn(+6)  | 2 (окислитель)",
+          "N(+3) - 2e⁻ → N(+5)    | 1 (восстановитель)"
+        ],
+        explanation: "Зелёный цвет раствора — визитная карточка манганата калия K₂MnO₄, который образуется при восстановлении перманганата в щелочной среде (KOH).",
+        tags: ["марганец"]
+      },
+      {
+        id: 5,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "KI", n: "иодид калия" },
+          { f: "H2O", n: "вода" },
+          { f: "Na2CO3", n: "карбонат натрия" },
+          { f: "MgSO4", n: "сульфат магния" },
+          { f: "NH4NO3", n: "нитрат аммония" }
+        ],
+        condition: "В результате реакции выпадает бурый осадок и выделяется простое вещество.",
+        ox: "KMnO4",
+        red: "KI",
+        correctProducts: "2MnO2 + 3I2 + 8KOH",
+        wrongProducts: [
+          "2K2MnO4 + I2 + 4KOH",
+          "2MnO2 + KIO3 + 2KOH"
+        ],
+        equation: "2KMnO4 + 6KI + 4H2O = 2MnO2 + 3I2 + 8KOH",
+        balance: [
+          "Mn(+7) + 3e⁻ → Mn(+4)  | 2 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)    | 3 (восстановитель)"
+        ],
+        explanation: "Бурый осадок — оксид марганца(IV) MnO₂ (нейтральная среда, H₂O), а простое вещество — молекулярный иод I₂.",
+        tags: ["марганец", "галогены"]
+      },
+      {
+        id: 6,
+        substances: [
+          { f: "K2Cr2O7", n: "дихромат калия" },
+          { f: "H2S", n: "сероводород" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "CaCO3", n: "карбонат кальция" },
+          { f: "KOH", n: "гидроксид калия" }
+        ],
+        condition: "В ходе реакции оранжевый раствор становится зелёным и выпадает жёлтый осадок простого вещества.",
+        ox: "K2Cr2O7",
+        red: "H2S",
+        correctProducts: "Cr2(SO4)3 + 3S + K2SO4 + 7H2O",
+        wrongProducts: [
+          "2Cr(OH)3 + 3S + K2SO4 + H2O",
+          "Cr2(SO4)3 + 3SO2 + K2SO4 + 7H2O"
+        ],
+        equation: "K2Cr2O7 + 3H2S + 4H2SO4 = Cr2(SO4)3 + 3S + K2SO4 + 7H2O",
+        balance: [
+          "2Cr(+6) + 6e⁻ → 2Cr(+3)  | 1 (окислитель)",
+          "S(-2) - 2e⁻ → S(0)       | 3 (восстановитель)"
+        ],
+        explanation: "В кислой среде дихромат переходит в зелёный сульфат хрома(III), а сероводород окисляется до свободной серы S↓.",
+        tags: ["хром"]
+      },
+      {
+        id: 7,
+        substances: [
+          { f: "Cu2S", n: "сульфид меди(I)" },
+          { f: "HNO3(конц.)", n: "конц. азотная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "FeCl3", n: "хлорид железа(III)" },
+          { f: "Ba(OH)2", n: "гидроксид бария" },
+          { f: "KBr", n: "бромид калия" }
+        ],
+        condition: "В ходе реакции наблюдается полное растворение твёрдого вещества и выделение бурого газа.",
+        ox: "HNO3(конц.)",
+        red: "Cu2S",
+        correctProducts: "2Cu(NO3)2 + H2SO4 + 10NO2 + 4H2O",
+        wrongProducts: [
+          "2Cu(NO3)2 + S + 4NO2 + 2H2O",
+          "2CuSO4 + 10NO2 + 6H2O"
+        ],
+        equation: "Cu2S + 14HNO3(конц.) = 2Cu(NO3)2 + H2SO4 + 10NO2 + 4H2O",
+        balance: [
+          "2Cu(+1) + S(-2) - 10e⁻ → 2Cu(+2) + S(+6)  | 1 (восстановитель)",
+          "N(+5) + 1e⁻ → N(+4)                        | 10 (окислитель)"
+        ],
+        explanation: "В Cu₂S оба элемента в низших степенях окисления: Cu⁺ окисляется до Cu²⁺, а S²⁻ концентрированной азотной кислотой — до H₂SO₄. Выделяется бурый газ NO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 8,
+        substances: [
+          { f: "Cl2", n: "хлор" },
+          { f: "KOH(гор.)", n: "горячий р-р гидроксида калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "H2SO4(разб.)", n: "разб. серная кислота" },
+          { f: "Cu(NO3)2", n: "нитрат меди(II)" },
+          { f: "CaCO3", n: "карбонат кальция" }
+        ],
+        condition: "Выберите вещества, между которыми протекает реакция диспропорционирования с образованием двух солей, в одной из которых степень окисления галогена +5.",
+        ox: "Cl2",
+        red: "Cl2",
+        disp: true,
+        correctProducts: "KClO3 + 5KCl + 3H2O",
+        wrongProducts: [
+          "KClO + KCl + H2O",
+          "KClO4 + 7KCl + 4H2O"
+        ],
+        equation: "3Cl2 + 6KOH(гор.) = KClO3 + 5KCl + 3H2O",
+        balance: [
+          "Cl(0) - 5e⁻ → Cl(+5)  | 1 (восстановитель)",
+          "Cl(0) + 1e⁻ → Cl(-1)  | 5 (окислитель)"
+        ],
+        explanation: "При нагревании хлор диспропорционирует в щёлочи до хлората KClO₃ (+5) и хлорида KCl (-1).",
+        tags: ["галогены", "диспропорц"]
+      },
+      {
+        id: 9,
+        substances: [
+          { f: "FeS", n: "сульфид железа(II)" },
+          { f: "HNO3(конц.)", n: "конц. азотная кислота" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "NaOH", n: "гидроксид натрия" },
+          { f: "Mg(NO3)2", n: "нитрат магния" },
+          { f: "Al2O3", n: "оксид алюминия" }
+        ],
+        condition: "Твёрдое вещество растворяется с выделением бурого газа; осадок простого вещества не образуется.",
+        ox: "HNO3(конц.)",
+        red: "FeS",
+        correctProducts: "Fe(NO3)3 + H2SO4 + 9NO2 + 4H2O",
+        wrongProducts: [
+          "Fe(NO3)2 + S + 4NO2 + 2H2O",
+          "Fe2(SO4)3 + 9NO2 + 5H2O"
+        ],
+        equation: "FeS + 12HNO3(конц.) = Fe(NO3)3 + H2SO4 + 9NO2 + 4H2O",
+        balance: [
+          "Fe(+2) + S(-2) - 9e⁻ → Fe(+3) + S(+6)  | 1 (восстановитель)",
+          "N(+5) + 1e⁻ → N(+4)                     | 9 (окислитель)"
+        ],
+        explanation: "Железо(+2) окисляется до +3, сера(-2) — до +6 (H₂SO₄), поэтому осадок серы не выпадает.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 10,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "H2O2", n: "пероксид водорода" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "CuSO4", n: "сульфат меди(II)" }
+        ],
+        condition: "В ходе реакции происходит обесцвечивание раствора и выделение бесцветного газа.",
+        ox: "KMnO4",
+        red: "H2O2",
+        correctProducts: "2MnSO4 + 5O2 + K2SO4 + 8H2O",
+        wrongProducts: [
+          "2MnO2 + 3O2 + 2KOH + 2H2O",
+          "2K2MnO4 + O2 + 2H2O"
+        ],
+        equation: "2KMnO4 + 5H2O2 + 3H2SO4 = 2MnSO4 + 5O2 + K2SO4 + 8H2O",
+        balance: [
+          "Mn(+7) + 5e⁻ → Mn(+2)  | 2 (окислитель)",
+          "2O(-1) - 2e⁻ → O2(0)   | 5 (восстановитель)"
+        ],
+        explanation: "В присутствии более сильного окислителя (KMnO₄ в кислой среде) пероксид водорода выступает восстановителем и выделяет кислород O₂↑.",
+        tags: ["марганец", "перекись"]
+      },
+      {
+        id: 11,
+        substances: [
+          { f: "CuSO4", n: "сульфат меди(II)" },
+          { f: "KI", n: "иодид калия" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "H2SO4(разб.)", n: "разб. серная кислота" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "MgO", n: "оксид магния" }
+        ],
+        condition: "В результате реакции между двумя солями выпадает белый осадок и образуется простое вещество.",
+        ox: "CuSO4",
+        red: "KI",
+        correctProducts: "2CuI + I2 + 2K2SO4",
+        wrongProducts: [
+          "CuI2 + K2SO4",
+          "2Cu + I2 + 2K2SO4"
+        ],
+        equation: "2CuSO4 + 4KI = 2CuI + I2 + 2K2SO4",
+        balance: [
+          "Cu(+2) + 1e⁻ → Cu(+1)  | 2 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)    | 1 (восстановитель)"
+        ],
+        explanation: "Классическая реакция-исключение для ЕГЭ: иодида меди(II) не существует, Cu²⁺ окисляет I⁻ до I₂, сам восстанавливаясь до белого осадка CuI.",
+        tags: ["галогены"]
+      },
+      {
+        id: 12,
+        substances: [
+          { f: "Fe(OH)2", n: "гидроксид железа(II)" },
+          { f: "H2O2", n: "пероксид водорода" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "BaCO3", n: "карбонат бария" },
+          { f: "NH4Cl", n: "хлорид аммония" }
+        ],
+        condition: "В ходе реакции образуется бурый осадок, выделение газа не наблюдается.",
+        ox: "H2O2",
+        red: "Fe(OH)2",
+        correctProducts: "2Fe(OH)3",
+        wrongProducts: [
+          "Fe2O3 + 3H2O",
+          "2Fe(OH)3 + O2"
+        ],
+        equation: "2Fe(OH)2 + H2O2 = 2Fe(OH)3",
+        balance: [
+          "Fe(+2) - 1e⁻ → Fe(+3)  | 2 (восстановитель)",
+          "2O(-1) + 2e⁻ → 2O(-2)  | 1 (окислитель)"
+        ],
+        explanation: "Пероксид водорода мягко окисляет зеленоватый гидроксид железа(II) до бурого осадка гидроксида железа(III).",
+        tags: ["перекись"]
+      },
+      {
+        id: 13,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "HCl(конц.)", n: "конц. соляная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "BaCl2", n: "хлорид бария" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "В ходе реакции раствор обесцвечивается и выделяется газ с резким запахом.",
+        ox: "KMnO4",
+        red: "HCl(конц.)",
+        correctProducts: "2MnCl2 + 5Cl2 + 2KCl + 8H2O",
+        wrongProducts: [
+          "2MnO2 + 3Cl2 + 2KCl + 4H2O",
+          "2K2MnO4 + Cl2 + 4H2O"
+        ],
+        equation: "2KMnO4 + 16HCl(конц.) = 2MnCl2 + 5Cl2 + 2KCl + 8H2O",
+        balance: [
+          "Mn(+7) + 5e⁻ → Mn(+2)  | 2 (окислитель)",
+          "2Cl(-) - 2e⁻ → Cl2(0)  | 5 (восстановитель)"
+        ],
+        explanation: "Лабораторный способ получения хлора Cl₂ (жёлто-зелёный газ с резким запахом). Соляная кислота здесь и восстановитель, и среда.",
+        tags: ["марганец", "галогены"]
+      },
+      {
+        id: 14,
+        substances: [
+          { f: "K2Cr2O7", n: "дихромат калия" },
+          { f: "Na2SO3", n: "сульфит натрия" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "BaSO4", n: "сульфат бария" }
+        ],
+        condition: "Оранжевый раствор приобретает зелёную окраску без выпадения осадка и выделения газа.",
+        ox: "K2Cr2O7",
+        red: "Na2SO3",
+        correctProducts: "Cr2(SO4)3 + 3Na2SO4 + K2SO4 + 4H2O",
+        wrongProducts: [
+          "2Cr(OH)3 + 3Na2SO4 + K2SO4",
+          "Cr2(SO4)3 + 3SO2 + K2SO4 + 4H2O"
+        ],
+        equation: "K2Cr2O7 + 3Na2SO3 + 4H2SO4 = Cr2(SO4)3 + 3Na2SO4 + K2SO4 + 4H2O",
+        balance: [
+          "2Cr(+6) + 6e⁻ → 2Cr(+3)  | 1 (окислитель)",
+          "S(+4) - 2e⁻ → S(+6)      | 3 (восстановитель)"
+        ],
+        explanation: "В кислой среде дихромат окисляет сульфит до сульфата, переходя в зелёный сульфат хрома(III).",
+        tags: ["хром"]
+      },
+      {
+        id: 15,
+        substances: [
+          { f: "Na[Cr(OH)4]", n: "тетрагидроксохромат(III) натрия" },
+          { f: "Br2", n: "бром" },
+          { f: "NaOH", n: "гидроксид натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "Fe2O3", n: "оксид железа(III)" }
+        ],
+        condition: "Изумрудно-зелёный раствор комплекса переходит в жёлтый раствор.",
+        ox: "Br2",
+        red: "Na[Cr(OH)4]",
+        correctProducts: "2Na2CrO4 + 6NaBr + 8H2O",
+        wrongProducts: [
+          "Na2Cr2O7 + 6NaBr + 4H2O",
+          "2Cr(OH)3 + 6NaBr + 2H2O"
+        ],
+        equation: "2Na[Cr(OH)4] + 3Br2 + 8NaOH = 2Na2CrO4 + 6NaBr + 8H2O",
+        balance: [
+          "Cr(+3) - 3e⁻ → Cr(+6)  | 2 (восстановитель)",
+          "Br2(0) + 2e⁻ → 2Br(-)  | 3 (окислитель)"
+        ],
+        explanation: "Гидроксокомплексы хрома(III) в щелочной среде окисляются галогенами до жёлтых хроматов.",
+        tags: ["хром", "галогены"]
+      },
+      {
+        id: 16,
+        substances: [
+          { f: "Cr2O3", n: "оксид хрома(III)" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "H2O", n: "вода" },
+          { f: "CuSO4", n: "сульфат меди(II)" }
+        ],
+        condition: "При сплавлении твёрдых веществ образуется жёлтый плав и соль азотистой кислоты.",
+        ox: "KNO3",
+        red: "Cr2O3",
+        correctProducts: "2K2CrO4 + 3KNO2 + 2H2O",
+        wrongProducts: [
+          "K2Cr2O7 + 3KNO2 + H2O",
+          "2K2CrO4 + 3NO2 + 2H2O"
+        ],
+        equation: "Cr2O3 + 3KNO3 + 4KOH = 2K2CrO4 + 3KNO2 + 2H2O",
+        balance: [
+          "2Cr(+3) - 6e⁻ → 2Cr(+6)  | 1 (восстановитель)",
+          "N(+5) + 2e⁻ → N(+3)      | 3 (окислитель)"
+        ],
+        explanation: "Классическое щелочное окислительное сплавление: нитрат восстанавливается до нитрита KNO₂, а Cr₂O₃ окисляется до хромата калия.",
+        tags: ["хром"]
+      },
+      {
+        id: 17,
+        substances: [
+          { f: "P", n: "красный фосфор" },
+          { f: "HNO3(конц.)", n: "конц. азотная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "CaCO3", n: "карбонат кальция" },
+          { f: "NaOH", n: "гидроксид натрия" }
+        ],
+        condition: "Простое вещество растворяется с образованием двухосновной или трёхосновной кислоты и выделением бурого газа.",
+        ox: "HNO3(конц.)",
+        red: "P",
+        correctProducts: "H3PO4 + 5NO2 + H2O",
+        wrongProducts: [
+          "H3PO3 + 3NO2 + H2O",
+          "P2O5 + 10NO2 + 5H2O"
+        ],
+        equation: "P + 5HNO3(конц.) = H3PO4 + 5NO2 + H2O",
+        balance: [
+          "P(0) - 5e⁻ → P(+5)   | 1 (восстановитель)",
+          "N(+5) + 1e⁻ → N(+4)  | 5 (окислитель)"
+        ],
+        explanation: "Концентрированная азотная кислота окисляет неметаллы до их высших кислот (для фосфора это H₃PO₄), выделяя бурый газ NO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 18,
+        substances: [
+          { f: "C", n: "углерод" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgSO4", n: "сульфат магния" },
+          { f: "KOH", n: "гидроксид калия" }
+        ],
+        condition: "При нагревании простого вещества с концентрированной кислотой выделяется смесь двух кислотных оксидов.",
+        ox: "H2SO4(конц.)",
+        red: "C",
+        correctProducts: "CO2 + 2SO2 + 2H2O",
+        wrongProducts: [
+          "CO + SO2 + H2O",
+          "H2CO3 + 2SO2 + H2O"
+        ],
+        equation: "C + 2H2SO4(конц.) = CO2 + 2SO2 + 2H2O",
+        balance: [
+          "C(0) - 4e⁻ → C(+4)   | 1 (восстановитель)",
+          "S(+6) + 2e⁻ → S(+4)  | 2 (окислитель)"
+        ],
+        explanation: "Угольная кислота H₂CO₃ неустойчива, поэтому выделяются два газа — оба кислотные оксиды: CO₂ и SO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 19,
+        substances: [
+          { f: "S", n: "сера" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "Ba(NO3)2", n: "нитрат бария" },
+          { f: "NaOH", n: "гидроксид натрия" }
+        ],
+        condition: "При нагревании простого вещества с кислотой выделяется только один газ с резким запахом.",
+        ox: "H2SO4(конц.)",
+        red: "S",
+        correctProducts: "3SO2 + 2H2O",
+        wrongProducts: [
+          "SO3 + SO2 + H2O",
+          "H2S + 2SO2 + H2O"
+        ],
+        equation: "S + 2H2SO4(конц.) = 3SO2 + 2H2O",
+        balance: [
+          "S(0) - 4e⁻ → S(+4)   | 1 (восстановитель)",
+          "S(+6) + 2e⁻ → S(+4)  | 2 (окислитель)"
+        ],
+        explanation: "Реакция сопропорционирования серы: S⁰ повышает степень до +4, а S⁺⁶ понижает до +4 — образуется единый продукт SO₂.",
+        tags: ["кислоты", "диспропорц"]
+      },
+      {
+        id: 20,
+        substances: [
+          { f: "S", n: "сера" },
+          { f: "KOH(гор.)", n: "горячий р-р гидроксида калия" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgSO4", n: "сульфат магния" },
+          { f: "H2O", n: "вода" }
+        ],
+        condition: "Простое вещество растворяется при нагревании с образованием двух бескислородной и кислородсодержащей солей.",
+        ox: "S",
+        red: "S",
+        disp: true,
+        correctProducts: "2K2S + K2SO3 + 3H2O",
+        wrongProducts: [
+          "2K2S + K2SO4 + 3H2O",
+          "K2S2 + K2SO3 + H2O"
+        ],
+        equation: "3S + 6KOH(гор.) = 2K2S + K2SO3 + 3H2O",
+        balance: [
+          "S(0) - 4e⁻ → S(+4)  | 1 (восстановитель)",
+          "S(0) + 2e⁻ → S(-2)  | 2 (окислитель)"
+        ],
+        explanation: "Сера при кипячении в щёлочи диспропорционирует на сульфид (K₂S) и сульфит (K₂SO₃).",
+        tags: ["диспропорц"]
+      },
+      {
+        id: 21,
+        substances: [
+          { f: "P", n: "белый фосфор" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "H2O", n: "вода" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "В ходе реакции диспропорционирования выделяется ядовитый газ и образуется кислая соль.",
+        ox: "P",
+        red: "P",
+        disp: true,
+        correctProducts: "PH3 + 3KH2PO2",
+        wrongProducts: [
+          "PH3 + K3PO4",
+          "PH3 + 3K2HPO3"
+        ],
+        equation: "4P + 3KOH + 3H2O = PH3 + 3KH2PO2",
+        balance: [
+          "P(0) - 1e⁻ → P(+1)  | 3 (восстановитель)",
+          "P(0) + 3e⁻ → P(-3)  | 1 (окислитель)"
+        ],
+        explanation: "Особая реакция ЕГЭ: фосфор в водном растворе щёлочи даёт газ фосфин PH₃ и гипофосфит калия KH₂PO₂ (средняя соль одноосновной кислоты!).",
+        tags: ["диспропорц"]
+      },
+      {
+        id: 22,
+        substances: [
+          { f: "K2MnO4", n: "манганат калия" },
+          { f: "H2O", n: "вода" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "BaSO4", n: "сульфат бария" }
+        ],
+        condition: "Зелёный раствор превращается в малиновый и выпадает бурый осадок.",
+        ox: "K2MnO4",
+        red: "K2MnO4",
+        disp: true,
+        correctProducts: "2KMnO4 + MnO2 + 4KOH",
+        wrongProducts: [
+          "KMnO4 + Mn(OH)2 + 2KOH",
+          "2KMnO4 + MnO + 4KOH"
+        ],
+        equation: "3K2MnO4 + 2H2O = 2KMnO4 + MnO2 + 4KOH",
+        balance: [
+          "Mn(+6) - 1e⁻ → Mn(+7)  | 2 (восстановитель)",
+          "Mn(+6) + 2e⁻ → Mn(+4)  | 1 (окислитель)"
+        ],
+        explanation: "Манганат устойчив только в сильнощелочной среде; при разбавлении водой он диспропорционирует на малиновый KMnO₄ и бурый MnO₂.",
+        tags: ["марганец", "диспропорц"]
+      },
+      {
+        id: 23,
+        substances: [
+          { f: "H2S", n: "сероводород" },
+          { f: "SO2", n: "оксид серы(IV)" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgSO4", n: "сульфат магния" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "При взаимодействии двух газов выпадает жёлтый осадок простого вещества.",
+        ox: "SO2",
+        red: "H2S",
+        correctProducts: "3S + 2H2O",
+        wrongProducts: [
+          "H2SO4 + 2S",
+          "SO3 + H2 + S"
+        ],
+        equation: "2H2S + SO2 = 3S + 2H2O",
+        balance: [
+          "S(-2) - 2e⁻ → S(0)  | 2 (восстановитель)",
+          "S(+4) + 4e⁻ → S(0)  | 1 (окислитель)"
+        ],
+        explanation: "Классическая реакция сопропорционирования двух газов с образованием элементарной серы.",
+        tags: ["диспропорц"]
+      },
+      {
+        id: 24,
+        substances: [
+          { f: "KI", n: "иодид калия" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "BaSO4", n: "сульфат бария" },
+          { f: "NaOH", n: "гидроксид натрия" }
+        ],
+        condition: "Выпадает тёмный осадок простого вещества и выделяется газ с запахом тухлых яиц.",
+        ox: "H2SO4(конц.)",
+        red: "KI",
+        correctProducts: "4I2 + H2S + 4K2SO4 + 4H2O",
+        wrongProducts: [
+          "I2 + SO2 + K2SO4 + 2H2O",
+          "2HI + K2SO4"
+        ],
+        equation: "8KI + 5H2SO4(конц.) = 4I2 + H2S + 4K2SO4 + 4H2O",
+        balance: [
+          "2I(-) - 2e⁻ → I2(0)   | 4 (восстановитель)",
+          "S(+6) + 8e⁻ → S(-2)  | 1 (окислитель)"
+        ],
+        explanation: "Иодид-ион — очень сильный восстановитель, поэтому восстанавливает конц. H₂SO₄ максимально глубоко — до сероводорода H₂S.",
+        tags: ["кислоты", "галогены"]
+      },
+      {
+        id: 25,
+        substances: [
+          { f: "KBr", n: "бромид калия" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "Mg(NO3)2", n: "нитрат магния" },
+          { f: "CaCO3", n: "карбонат кальция" }
+        ],
+        condition: "Образуется красно-бурая жидкость простого вещества и выделяется газ с резким запахом (не H₂S).",
+        ox: "H2SO4(конц.)",
+        red: "KBr",
+        correctProducts: "Br2 + SO2 + K2SO4 + 2H2O",
+        wrongProducts: [
+          "4Br2 + H2S + 4K2SO4 + 4H2O",
+          "2HBr + K2SO4"
+        ],
+        equation: "2KBr + 2H2SO4(конц.) = Br2 + SO2 + K2SO4 + 2H2O",
+        balance: [
+          "2Br(-) - 2e⁻ → Br2(0)  | 1 (восстановитель)",
+          "S(+6) + 2e⁻ → S(+4)    | 1 (окислитель)"
+        ],
+        explanation: "Бромид-ион слабее иодида, поэтому восстанавливает серную кислоту только до SO₂, выделяя бром Br₂.",
+        tags: ["кислоты", "галогены"]
+      },
+      {
+        id: 26,
+        substances: [
+          { f: "Zn", n: "цинк" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "H2O", n: "вода" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "BaCl2", n: "хлорид бария" }
+        ],
+        condition: "В ходе реакции металл растворяется с образованием комплексной соли и газа с резким запахом.",
+        ox: "KNO3",
+        red: "Zn",
+        correctProducts: "4K2[Zn(OH)4] + NH3",
+        wrongProducts: [
+          "4K2ZnO2 + NO2 + 2H2O",
+          "4K2[Zn(OH)4] + N2"
+        ],
+        equation: "4Zn + KNO3 + 7KOH + 6H2O = 4K2[Zn(OH)4] + NH3",
+        balance: [
+          "Zn(0) - 2e⁻ → Zn(+2)  | 4 (восстановитель)",
+          "N(+5) + 8e⁻ → N(-3)   | 1 (окислитель)"
+        ],
+        explanation: "Активные амфотерные металлы (Zn, Al) в щелочной среде восстанавливают нитраты до аммиака NH₃, переходя в гидроксокомплексы.",
+        tags: []
+      },
+      {
+        id: 27,
+        substances: [
+          { f: "Al", n: "алюминий" },
+          { f: "NaNO2", n: "нитрит натрия" },
+          { f: "NaOH", n: "гидроксид натрия" },
+          { f: "H2O", n: "вода" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "CaCl2", n: "хлорид кальция" }
+        ],
+        condition: "Металл растворяется с образованием комплексной соли и газа, окрашивающего влажную лакмусовую бумажку в синий цвет.",
+        ox: "NaNO2",
+        red: "Al",
+        correctProducts: "2Na[Al(OH)4] + NH3",
+        wrongProducts: [
+          "2NaAlO2 + NO + H2O",
+          "2Na[Al(OH)4] + N2"
+        ],
+        equation: "2Al + NaNO2 + NaOH + 5H2O = 2Na[Al(OH)4] + NH3",
+        balance: [
+          "Al(0) - 3e⁻ → Al(+3)  | 2 (восстановитель)",
+          "N(+3) + 6e⁻ → N(-3)   | 1 (окислитель)"
+        ],
+        explanation: "Газ, окрашивающий лакмус в синий (щелочная среда) — аммиак NH₃. Алюминий в растворе щёлочи даёт тетрагидроксоалюминат.",
+        tags: []
+      },
+      {
+        id: 28,
+        substances: [
+          { f: "MnO2", n: "оксид марганца(IV)" },
+          { f: "KClO3", n: "хлорат калия" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "H2O", n: "вода" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "При сплавлении твёрдых веществ образуется зелёный плав и бескислородная соль.",
+        ox: "KClO3",
+        red: "MnO2",
+        correctProducts: "3K2MnO4 + KCl + 3H2O",
+        wrongProducts: [
+          "3KMnO4 + KCl + H2O",
+          "3K2MnO4 + Cl2 + 3H2O"
+        ],
+        equation: "3MnO2 + KClO3 + 6KOH = 3K2MnO4 + KCl + 3H2O",
+        balance: [
+          "Mn(+4) - 2e⁻ → Mn(+6)  | 3 (восстановитель)",
+          "Cl(+5) + 6e⁻ → Cl(-1)  | 1 (окислитель)"
+        ],
+        explanation: "Сплавление MnO₂ с окислителем (бертолетовой солью KClO₃) в щёлочи даёт зелёный манганат калия K₂MnO₄.",
+        tags: ["марганец", "галогены"]
+      },
+      {
+        id: 29,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "FeSO4", n: "сульфат железа(II)" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "Ba(OH)2", n: "гидроксид бария" }
+        ],
+        condition: "Малиновый раствор обесцвечивается, образуются две соли серной кислоты и вода.",
+        ox: "KMnO4",
+        red: "FeSO4",
+        correctProducts: "5Fe2(SO4)3 + 2MnSO4 + K2SO4 + 8H2O",
+        wrongProducts: [
+          "5Fe2(SO4)3 + 2MnO2 + K2SO4 + 4H2O",
+          "5Fe(OH)3 + 2MnSO4 + K2SO4"
+        ],
+        equation: "2KMnO4 + 10FeSO4 + 8H2SO4 = 5Fe2(SO4)3 + 2MnSO4 + K2SO4 + 8H2O",
+        balance: [
+          "Mn(+7) + 5e⁻ → Mn(+2)  | 2 (окислитель)",
+          "Fe(+2) - 1e⁻ → Fe(+3)  | 10 (восстановитель)"
+        ],
+        explanation: "Железо(+2) окисляется до сульфата железа(III), а марганец(+7) в кислой среде переходит в сульфат марганца(II).",
+        tags: ["марганец"]
+      },
+      {
+        id: 30,
+        substances: [
+          { f: "K2Cr2O7", n: "дихромат калия" },
+          { f: "KI", n: "иодид калия" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "MgO", n: "оксид магния" }
+        ],
+        condition: "Оранжевый раствор становится зелёным и выпадает тёмный осадок простого вещества.",
+        ox: "K2Cr2O7",
+        red: "KI",
+        correctProducts: "Cr2(SO4)3 + 3I2 + 4K2SO4 + 7H2O",
+        wrongProducts: [
+          "2CrI3 + 4K2SO4 + 7H2O",
+          "Cr2(SO4)3 + KIO3 + 3K2SO4 + 7H2O"
+        ],
+        equation: "K2Cr2O7 + 6KI + 7H2SO4 = Cr2(SO4)3 + 3I2 + 4K2SO4 + 7H2O",
+        balance: [
+          "2Cr(+6) + 6e⁻ → 2Cr(+3)  | 1 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)      | 3 (восстановитель)"
+        ],
+        explanation: "Дихромат в кислой среде окисляет иодид до свободного иода I₂, а сам переходит в зелёный Cr₂(SO₄)₃.",
+        tags: ["хром", "галогены"]
+      },
+      {
+        id: 31,
+        substances: [
+          { f: "FeO", n: "оксид железа(II)" },
+          { f: "HNO3(разб.)", n: "разб. азотная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "BaCO3", n: "карбонат бария" },
+          { f: "NaOH", n: "гидроксид натрия" }
+        ],
+        condition: "Оксид растворяется с выделением бесцветного газа, буреющего на воздухе.",
+        ox: "HNO3(разб.)",
+        red: "FeO",
+        correctProducts: "3Fe(NO3)3 + NO + 5H2O",
+        wrongProducts: [
+          "3Fe(NO3)2 + NO + 5H2O",
+          "Fe(NO3)3 + NO2 + 2H2O"
+        ],
+        equation: "3FeO + 10HNO3(разб.) = 3Fe(NO3)3 + NO + 5H2O",
+        balance: [
+          "Fe(+2) - 1e⁻ → Fe(+3)  | 3 (восстановитель)",
+          "N(+5) + 3e⁻ → N(+2)    | 1 (окислитель)"
+        ],
+        explanation: "Бесцветный газ, буреющий на воздухе — монооксид азота NO (продукт разбавленной HNO₃). Железо повышает степень окисления с +2 до +3.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 32,
+        substances: [
+          { f: "Cu", n: "медь" },
+          { f: "H2SO4(конц.)", n: "конц. серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "K2SO4", n: "сульфат калия" },
+          { f: "Mg(NO3)2", n: "нитрат магния" },
+          { f: "KOH", n: "гидроксид калия" }
+        ],
+        condition: "При нагревании металл растворяется с образованием голубого раствора и газа с резким запахом.",
+        ox: "H2SO4(конц.)",
+        red: "Cu",
+        correctProducts: "CuSO4 + SO2 + 2H2O",
+        wrongProducts: [
+          "CuSO4 + H2",
+          "Cu2SO4 + SO2 + 2H2O"
+        ],
+        equation: "Cu + 2H2SO4(конц.) = CuSO4 + SO2 + 2H2O",
+        balance: [
+          "Cu(0) - 2e⁻ → Cu(+2)  | 1 (восстановитель)",
+          "S(+6) + 2e⁻ → S(+4)   | 1 (окислитель)"
+        ],
+        explanation: "Медь стоит после водорода, поэтому с разбавленной серной кислотой не реагирует, а концентрированную восстанавливает до SO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 33,
+        substances: [
+          { f: "Ag", n: "серебро" },
+          { f: "HNO3(конц.)", n: "конц. азотная кислота" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "BaSO4", n: "сульфат бария" },
+          { f: "NaOH", n: "гидроксид натрия" }
+        ],
+        condition: "Металл растворяется с выделением бурого газа; осадок не образуется.",
+        ox: "HNO3(конц.)",
+        red: "Ag",
+        correctProducts: "AgNO3 + NO2 + H2O",
+        wrongProducts: [
+          "3AgNO3 + NO + 2H2O",
+          "Ag2O + 2NO2 + H2O"
+        ],
+        equation: "Ag + 2HNO3(конц.) = AgNO3 + NO2 + H2O",
+        balance: [
+          "Ag(0) - 1e⁻ → Ag(+1)  | 1 (восстановитель)",
+          "N(+5) + 1e⁻ → N(+4)   | 1 (окислитель)"
+        ],
+        explanation: "Серебро с концентрированной азотной кислотой образует растворимый нитрат серебра и бурый газ NO₂.",
+        tags: ["кислоты"]
+      },
+      {
+        id: 34,
+        substances: [
+          { f: "H2O2", n: "пероксид водорода" },
+          { f: "KI", n: "иодид калия" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "CuO", n: "оксид меди(II)" }
+        ],
+        condition: "В ходе реакции раствор приобретает бурую окраску, выделение газа не наблюдается.",
+        ox: "H2O2",
+        red: "KI",
+        correctProducts: "I2 + K2SO4 + 2H2O",
+        wrongProducts: [
+          "I2 + O2 + K2SO4 + 2H2O",
+          "2HI + K2SO4 + O2"
+        ],
+        equation: "H2O2 + 2KI + H2SO4 = I2 + K2SO4 + 2H2O",
+        balance: [
+          "2O(-1) + 2e⁻ → 2O(-2)  | 1 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)    | 1 (восстановитель)"
+        ],
+        explanation: "Пероксид водорода окисляет иодид-ионы до иода (бурый раствор), сам восстанавливаясь до воды.",
+        tags: ["перекись", "галогены"]
+      },
+      {
+        id: 35,
+        substances: [
+          { f: "H2O2", n: "пероксид водорода" },
+          { f: "Cl2", n: "хлор" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgSO4", n: "сульфат магния" },
+          { f: "CaCO3", n: "карбонат кальция" }
+        ],
+        condition: "При взаимодействии двух веществ образуются сильная кислота и простое газообразное вещество.",
+        ox: "Cl2",
+        red: "H2O2",
+        correctProducts: "2HCl + O2",
+        wrongProducts: [
+          "2HClO + H2",
+          "ClO2 + H2O"
+        ],
+        equation: "H2O2 + Cl2 = 2HCl + O2",
+        balance: [
+          "Cl2(0) + 2e⁻ → 2Cl(-)  | 1 (окислитель)",
+          "2O(-1) - 2e⁻ → O2(0)   | 1 (восстановитель)"
+        ],
+        explanation: "Хлор — более сильный окислитель, чем H₂O₂, поэтому он окисляет пероксид до кислорода O₂, восстанавливаясь до HCl.",
+        tags: ["перекись", "галогены"]
+      },
+      {
+        id: 36,
+        substances: [
+          { f: "NaNO2", n: "нитрит натрия" },
+          { f: "KI", n: "иодид калия" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "BaCO3", n: "карбонат бария" }
+        ],
+        condition: "Выпадает тёмный осадок простого вещества и выделяется бесцветный газ, буреющий на воздухе.",
+        ox: "NaNO2",
+        red: "KI",
+        correctProducts: "I2 + 2NO + Na2SO4 + K2SO4 + 2H2O",
+        wrongProducts: [
+          "I2 + 2NO2 + Na2SO4 + K2SO4 + 2H2O",
+          "I2 + N2 + Na2SO4 + K2SO4 + 2H2O"
+        ],
+        equation: "2NaNO2 + 2KI + 2H2SO4 = I2 + 2NO + Na2SO4 + K2SO4 + 2H2O",
+        balance: [
+          "N(+3) + 1e⁻ → N(+2)  | 2 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)  | 1 (восстановитель)"
+        ],
+        explanation: "Нитрит в кислой среде проявляет окислительные свойства в паре с сильным восстановителем KI, восстанавливаясь до NO.",
+        tags: ["галогены"]
+      },
+      {
+        id: 37,
+        substances: [
+          { f: "KMnO4", n: "перманганат калия" },
+          { f: "H2S", n: "сероводород" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaCl", n: "хлорид натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgO", n: "оксид магния" }
+        ],
+        condition: "Малиновый раствор обесцвечивается и выпадает жёлтый осадок простого вещества.",
+        ox: "KMnO4",
+        red: "H2S",
+        correctProducts: "2MnSO4 + 5S + K2SO4 + 8H2O",
+        wrongProducts: [
+          "2MnSO4 + 5SO2 + K2SO4 + 8H2O",
+          "2MnO2 + 3S + 2KOH + 2H2O"
+        ],
+        equation: "2KMnO4 + 5H2S + 3H2SO4 = 2MnSO4 + 5S + K2SO4 + 8H2O",
+        balance: [
+          "Mn(+7) + 5e⁻ → Mn(+2)  | 2 (окислитель)",
+          "S(-2) - 2e⁻ → S(0)     | 5 (восстановитель)"
+        ],
+        explanation: "В кислой среде перманганат окисляет сероводород до свободной серы S↓ и обесцвечивается до MnSO₄.",
+        tags: ["марганец"]
+      },
+      {
+        id: 38,
+        substances: [
+          { f: "FeCl3", n: "хлорид железа(III)" },
+          { f: "KI", n: "иодид калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "BaCl2", n: "хлорид бария" },
+          { f: "MgSO4", n: "сульфат магния" }
+        ],
+        condition: "В ходе реакции между двумя солями в растворе образуется простое вещество, осадок и газ не выделяются.",
+        ox: "FeCl3",
+        red: "KI",
+        correctProducts: "2FeCl2 + I2 + 2KCl",
+        wrongProducts: [
+          "FeI3 + 3KCl",
+          "2Fe + 3I2 + 6KCl"
+        ],
+        equation: "2FeCl3 + 2KI = 2FeCl2 + I2 + 2KCl",
+        balance: [
+          "Fe(+3) + 1e⁻ → Fe(+2)  | 2 (окислитель)",
+          "2I(-) - 2e⁻ → I2(0)    | 1 (восстановитель)"
+        ],
+        explanation: "Соль железа(III) окисляет иодид-ионы до иода I₂, а сама восстанавливается до FeCl₂ (поэтому иодида железа(III) не существует).",
+        tags: ["галогены"]
+      },
+      {
+        id: 39,
+        substances: [
+          { f: "KClO3", n: "хлорат калия" },
+          { f: "FeSO4", n: "сульфат железа(II)" },
+          { f: "H2SO4", n: "серная кислота" },
+          { f: "NaNO3", n: "нитрат натрия" },
+          { f: "KCl", n: "хлорид калия" },
+          { f: "BaSO4", n: "сульфат бария" }
+        ],
+        condition: "Бледно-зелёный раствор становится жёлто-бурым; выделение газа не происходит.",
+        ox: "KClO3",
+        red: "FeSO4",
+        correctProducts: "3Fe2(SO4)3 + KCl + 3H2O",
+        wrongProducts: [
+          "3Fe2(SO4)3 + Cl2 + K2SO4 + 3H2O",
+          "6Fe(OH)SO4 + KCl"
+        ],
+        equation: "KClO3 + 6FeSO4 + 3H2SO4 = 3Fe2(SO4)3 + KCl + 3H2O",
+        balance: [
+          "Cl(+5) + 6e⁻ → Cl(-1)  | 1 (окислитель)",
+          "Fe(+2) - 1e⁻ → Fe(+3)  | 6 (восстановитель)"
+        ],
+        explanation: "Хлорат калия в кислой среде окисляет железо(+2) до сульфата железа(III), а сам восстанавливается до хлорида калия KCl.",
+        tags: ["галогены"]
+      },
+      {
+        id: 40,
+        substances: [
+          { f: "CrI3", n: "иодид хрома(III)" },
+          { f: "Cl2", n: "хлор" },
+          { f: "KOH", n: "гидроксид калия" },
+          { f: "Na2SO4", n: "сульфат натрия" },
+          { f: "KNO3", n: "нитрат калия" },
+          { f: "MgO", n: "оксид магния" }
+        ],
+        condition: "В ходе реакции образуются три соли, причём раствор приобретает жёлтую окраску.",
+        ox: "Cl2",
+        red: "CrI3",
+        correctProducts: "2K2CrO4 + 6KIO4 + 27KCl + 16H2O",
+        wrongProducts: [
+          "2K2CrO4 + 3I2 + 6KCl + 8H2O",
+          "K2Cr2O7 + 6KIO3 + 21KCl + 11H2O"
+        ],
+        equation: "2CrI3 + 27Cl2 + 64KOH = 2K2CrO4 + 6KIO4 + 27KCl + 16H2O",
+        balance: [
+          "Cr(+3) + 3I(-) - 27e⁻ → Cr(+6) + 3I(+7)  | 2 (восстановитель)",
+          "Cl2(0) + 2e⁻ → 2Cl(-)                    | 27 (окислитель)"
+        ],
+        explanation: "Хардкорная реакция ЕГЭ: избыток хлора в щёлочи окисляет и Cr(+3) до хромата K₂CrO₄, и I(-1) до периодата KIO₄ (или иодата KIO₃).",
+        tags: ["хром", "галогены"]
+      }
+    ];
+
+    // State
+    let customTasks = safeGet("ege29_custom", []);
+    let progress = safeGet("ege29_progress", {}); // { id: 'learned' | 'hard' }
+    let streak = safeGet("ege29_streak", 0);
+
+    let allTasks = [...DEFAULT_TASKS, ...customTasks];
+    let filteredTasks = [...allTasks];
+    let currentTask = null;
+    let activeTag = "all";
+    let searchQuery = "";
+
+    let selectedOx = null;
+    let selectedRed = null;
+    let isDispMode = false;
+    let selectedOptionIdx = null;
+    let shuffledOptions = [];
+
+    // Elements
+    const conditionText = document.getElementById("conditionText");
+    const substancesGrid = document.getElementById("substancesGrid");
+    const selOxText = document.getElementById("selOxText");
+    const selRedText = document.getElementById("selRedText");
+    const step1Feedback = document.getElementById("step1Feedback");
+    const step2Feedback = document.getElementById("step2Feedback");
+
+    function updateHeaderStats() {
+      allTasks = [...DEFAULT_TASKS, ...customTasks];
+      const learned = Object.values(progress).filter(v => v === "learned").length;
+      document.getElementById("learnedCount").textContent = learned;
+      document.getElementById("totalCount").textContent = allTasks.length;
+      document.getElementById("streakCount").textContent = streak;
+      const allChip = document.querySelector('.tag-chip[data-tag="all"]');
+      if (allChip) allChip.textContent = `Все (${allTasks.length})`;
+    }
+
+    function applyFilters() {
+      allTasks = [...DEFAULT_TASKS, ...customTasks];
+      filteredTasks = allTasks.filter(t => {
+        if (activeTag === "hard") {
+          if (progress[t.id] !== "hard") return false;
+        } else if (activeTag !== "all") {
+          if (!t.tags || !t.tags.includes(activeTag)) return false;
+        }
+        if (searchQuery.trim() !== "") {
+          const q = searchQuery.toLowerCase();
+          const inSubs = t.substances.some(s => s.f.toLowerCase().includes(q) || s.n.toLowerCase().includes(q));
+          const inCond = t.condition.toLowerCase().includes(q);
+          const inEq = t.equation.toLowerCase().includes(q);
+          if (!inSubs && !inCond && !inEq) return false;
+        }
+        return true;
+      });
+      if (filteredTasks.length === 0) {
+        filteredTasks = [...allTasks];
+      }
+    }
+
+    function pickNextTask(specificTask) {
+      applyFilters();
+      if (specificTask) {
+        currentTask = specificTask;
+      } else {
+        // Weighted selection: hard tasks appear 4x more often, unlearned 2x
+        const pool = [];
+        filteredTasks.forEach(t => {
+          const st = progress[t.id];
+          const weight = st === "hard" ? 4 : st === "learned" ? 1 : 2;
+          for (let i = 0; i < weight; i++) pool.push(t);
+        });
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (filteredTasks.length > 1 && currentTask && next.id === currentTask.id) {
+          const others = filteredTasks.filter(t => t.id !== currentTask.id);
+          next = others[Math.floor(Math.random() * others.length)];
+        }
+        currentTask = next;
+      }
+      renderCard();
+    }
+
+    function setStep(step) {
+      document.getElementById("step1Section").classList.toggle("hidden", step !== 1);
+      document.getElementById("step2Section").classList.toggle("hidden", step !== 2);
+      document.getElementById("step3Section").classList.toggle("hidden", step !== 3);
+
+      const b1 = document.getElementById("bar1");
+      const b2 = document.getElementById("bar2");
+      const b3 = document.getElementById("bar3");
+
+      b1.className = "step-bar " + (step === 1 ? "active" : "done");
+      b2.className = "step-bar " + (step === 2 ? "active" : step > 2 ? "done" : "");
+      b3.className = "step-bar " + (step === 3 ? "active" : "");
+    }
+
+    function renderCard() {
+      if (!currentTask) return;
+      selectedOx = null;
+      selectedRed = null;
+      isDispMode = false;
+      selectedOptionIdx = null;
+
+      document.getElementById("dispToggleBtn").classList.remove("active");
+      step1Feedback.className = "feedback-msg";
+      step1Feedback.textContent = "";
+      step2Feedback.className = "feedback-msg";
+      step2Feedback.textContent = "";
+
+      document.getElementById("taskNumberBadge").textContent = `Задание #${currentTask.id}`;
+
+      const statusPill = document.getElementById("cardStatusPill");
+      const st = progress[currentTask.id];
+      if (st === "learned") {
+        statusPill.textContent = "Выучено";
+        statusPill.className = "status-pill learned";
+      } else if (st === "hard") {
+        statusPill.textContent = "Повторить";
+        statusPill.className = "status-pill hard";
+      } else {
+        statusPill.textContent = "Новое";
+        statusPill.className = "status-pill";
+      }
+
+      const listNames = currentTask.substances.map(s => `${s.n} (${formatChem(s.f)})`).join(", ");
+      conditionText.innerHTML = `<b>Перечень веществ:</b> ${listNames}.<br><br>${currentTask.condition}`;
+
+      renderSubstances();
+      updateSelectedSummary();
+      setStep(1);
+    }
+
+    function renderSubstances() {
+      substancesGrid.innerHTML = "";
+      currentTask.substances.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sub-btn";
+
+        const isOx = selectedOx === sub.f;
+        const isRed = selectedRed === sub.f;
+
+        let badgeHtml = "";
+        if (isOx && isRed) {
+          btn.classList.add("both");
+          badgeHtml = `<span class="role-tag role-both">Ок + Восст</span>`;
+        } else if (isOx) {
+          btn.classList.add("ox");
+          badgeHtml = `<span class="role-tag role-ox">Окислитель</span>`;
+        } else if (isRed) {
+          btn.classList.add("red");
+          badgeHtml = `<span class="role-tag role-red">Восстановитель</span>`;
+        }
+
+        btn.innerHTML = `
+          <div class="sub-info">
+            <span class="sub-formula">${formatChem(sub.f)}</span>
+            <span class="sub-name">${sub.n}</span>
+          </div>
+          ${badgeHtml}
+        `;
+
+        btn.addEventListener("click", () => handleSubstanceClick(sub.f));
+        substancesGrid.appendChild(btn);
+      });
+    }
+
+    function handleSubstanceClick(formula) {
+      step1Feedback.className = "feedback-msg";
+      if (isDispMode) {
+        if (selectedOx === formula && selectedRed === formula) {
+          selectedOx = null;
+          selectedRed = null;
+        } else {
+          selectedOx = formula;
+          selectedRed = formula;
+        }
+      } else {
+        if (selectedOx === formula) {
+          selectedOx = null;
+        } else if (selectedRed === formula) {
+          selectedRed = null;
+        } else if (!selectedOx) {
+          selectedOx = formula;
+        } else if (!selectedRed) {
+          selectedRed = formula;
+        } else {
+          selectedOx = formula;
+          selectedRed = null;
+        }
+      }
+      renderSubstances();
+      updateSelectedSummary();
+    }
+
+    function updateSelectedSummary() {
+      selOxText.innerHTML = selectedOx ? formatChem(selectedOx) : "— не выбран —";
+      selRedText.innerHTML = selectedRed ? formatChem(selectedRed) : "— не выбран —";
+    }
+
+    // Step 1 events
+    document.getElementById("dispToggleBtn").addEventListener("click", () => {
+      isDispMode = !isDispMode;
+      document.getElementById("dispToggleBtn").classList.toggle("active", isDispMode);
+      selectedOx = null;
+      selectedRed = null;
+      renderSubstances();
+      updateSelectedSummary();
+    });
+
+    document.getElementById("checkPairBtn").addEventListener("click", () => {
+      if (!selectedOx || !selectedRed) {
+        step1Feedback.textContent = "Выберите и окислитель, и восстановитель (или включите режим диспропорционирования).";
+        step1Feedback.className = "feedback-msg error";
+        return;
+      }
+
+      if (selectedOx === currentTask.ox && selectedRed === currentTask.red) {
+        prepareStep2();
+        setStep(2);
+      } else if (selectedOx === currentTask.red && selectedRed === currentTask.ox) {
+        step1Feedback.textContent = "Вещества угаданы верно, но вы перепутали роли местами: кто принимает электроны (окислитель), а кто отдаёт (восстановитель)?";
+        step1Feedback.className = "feedback-msg error";
+      } else {
+        step1Feedback.textContent = `Не совсем. Подсказка: ${currentTask.explanation.split(".")[0]}.`;
+        step1Feedback.className = "feedback-msg error";
+      }
+    });
+
+    document.getElementById("skipBtn").addEventListener("click", () => {
+      pickNextTask();
+    });
+
+    // Step 2
+    function prepareStep2() {
+      selectedOptionIdx = null;
+      step2Feedback.className = "feedback-msg";
+      const opts = [
+        { text: currentTask.correctProducts, isCorrect: true },
+        ...currentTask.wrongProducts.map(w => ({ text: w, isCorrect: false }))
+      ];
+      // Shuffle
+      for (let i = opts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      shuffledOptions = opts;
+
+      const listEl = document.getElementById("productsOptions");
+      listEl.innerHTML = "";
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = formatChem(opt.text);
+        btn.addEventListener("click", () => {
+          selectedOptionIdx = idx;
+          document.querySelectorAll(".opt-btn").forEach((b, i) => {
+            b.classList.toggle("selected", i === idx);
+          });
+          step2Feedback.className = "feedback-msg";
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("backToStep1Btn").addEventListener("click", () => setStep(1));
+
+    document.getElementById("checkProductsBtn").addEventListener("click", () => {
+      if (selectedOptionIdx === null) {
+        step2Feedback.textContent = "Выберите один из вариантов продуктов реакции.";
+        step2Feedback.className = "feedback-msg error";
+        return;
+      }
+
+      const chosen = shuffledOptions[selectedOptionIdx];
+      const btns = document.querySelectorAll(".opt-btn");
+      btns.forEach((b, i) => {
+        if (shuffledOptions[i].isCorrect) b.classList.add("correct");
+        else if (i === selectedOptionIdx) b.classList.add("wrong");
+      });
+
+      if (chosen.isCorrect) {
+        streak++;
+        safeSet("ege29_streak", streak);
+        updateHeaderStats();
+      } else {
+        streak = 0;
+        safeSet("ege29_streak", streak);
+        updateHeaderStats();
+      }
+
+      setTimeout(() => {
+        renderStep3();
+        setStep(3);
+      }, chosen.isCorrect ? 450 : 900);
+    });
+
+    // Step 3
+    function renderStep3() {
+      document.getElementById("solEquation").innerHTML = formatChem(currentTask.equation);
+      const balEl = document.getElementById("solBalance");
+      balEl.innerHTML = currentTask.balance
+        .map(line => `<div class="balance-line">${formatChem(line)}</div>`)
+        .join("");
+      document.getElementById("solExplanation").innerHTML = formatChem(currentTask.explanation);
+    }
+
+    document.getElementById("markHardBtn").addEventListener("click", () => {
+      progress[currentTask.id] = "hard";
+      safeSet("ege29_progress", progress);
+      updateHeaderStats();
+      pickNextTask();
+    });
+
+    document.getElementById("markLearnedBtn").addEventListener("click", () => {
+      progress[currentTask.id] = "learned";
+      safeSet("ege29_progress", progress);
+      updateHeaderStats();
+      pickNextTask();
+    });
+
+    // Tags & Search
+    document.getElementById("tagsBar").addEventListener("click", e => {
+      const chip = e.target.closest(".tag-chip");
+      if (!chip) return;
+      document.querySelectorAll(".tag-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeTag = chip.dataset.tag;
+      pickNextTask();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      pickNextTask();
+    });
+
+    // Modals
+    const cheatModal = document.getElementById("cheatModal");
+    const addModal = document.getElementById("addModal");
+
+    document.getElementById("openCheatBtn").addEventListener("click", () => cheatModal.classList.add("open"));
+    document.getElementById("closeCheatBtn").addEventListener("click", () => cheatModal.classList.remove("open"));
+    cheatModal.addEventListener("click", e => { if (e.target === cheatModal) cheatModal.classList.remove("open"); });
+
+    document.getElementById("openAddBtn").addEventListener("click", () => addModal.classList.add("open"));
+    document.getElementById("closeAddBtn").addEventListener("click", () => addModal.classList.remove("open"));
+    addModal.addEventListener("click", e => { if (e.target === addModal) addModal.classList.remove("open"); });
+
+    document.getElementById("saveNewTaskBtn").addEventListener("click", () => {
+      const subsRaw = document.getElementById("addSubsInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      const cond = document.getElementById("addCondInput").value.trim();
+      const ox = document.getElementById("addOxInput").value.trim();
+      const red = document.getElementById("addRedInput").value.trim();
+      const prod = document.getElementById("addProdInput").value.trim();
+      const eq = document.getElementById("addEqInput").value.trim();
+      const balRaw = document.getElementById("addBalInput").value.split(";").map(s => s.trim()).filter(Boolean);
+      const exp = document.getElementById("addExpInput").value.trim();
+
+      if (subsRaw.length < 2 || !cond || !ox || !red || !prod || !eq) {
+        alert("Заполните основные поля: вещества, условие, окислитель, восстановитель, продукты и уравнение.");
+        return;
+      }
+
+      const newTask = {
+        id: allTasks.length + 1,
+        substances: subsRaw.map(f => ({ f, n: "вещество" })),
+        condition: cond,
+        ox,
+        red,
+        disp: ox === red,
+        correctProducts: prod,
+        wrongProducts: [
+          "Побочные продукты не соответствуют среде",
+          "Степени окисления определены неверно"
+        ],
+        equation: eq,
+        balance: balRaw.length ? balRaw : [`${ox} — окислитель`, `${red} — восстановитель`],
+        explanation: exp || "Пользовательская реакция.",
+        tags: []
+      };
+
+      customTasks.push(newTask);
+      safeSet("ege29_custom", customTasks);
+      updateHeaderStats();
+      addModal.classList.remove("open");
+      pickNextTask(newTask);
+    });
+
+    // Init immediately with Task #1 so user always starts with a clear classic example
+    updateHeaderStats();
+    pickNextTask(DEFAULT_TASKS[0]);
+  </script>
+</body>
+</html>
